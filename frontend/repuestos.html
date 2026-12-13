@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Repuestos | MotoGestión</title><link rel="stylesheet" href="/css/styles.css"></head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/dashboard.html"><span class="brand-mark">M</span><span><strong>MotoGestión</strong><small>CONTROL DE TALLER</small></span></a><p class="nav-caption">Menú principal</p>
+      <nav class="nav-links" aria-label="Navegación principal"><a href="/dashboard.html"><span class="nav-icon">⌂</span><span>Resumen</span></a><a href="/clientes.html"><span class="nav-icon">♙</span><span>Clientes</span></a><a href="/motocicletas.html"><span class="nav-icon">♧</span><span>Motocicletas</span></a><a href="/ordenes.html"><span class="nav-icon">⚙</span><span>Órdenes</span></a><a href="/historial.html"><span class="nav-icon">◷</span><span>Historial</span></a><a class="active" href="/repuestos.html"><span class="nav-icon">▦</span><span>Repuestos</span></a></nav>
+      <div class="sidebar-footer"><button class="logout-button" type="button" data-logout><span class="nav-icon">↪</span>Cerrar sesión</button></div>
+    </aside>
+    <main class="main-content">
+      <header class="topline"><div><p class="eyebrow">Inventario</p><h1>Repuestos</h1><p class="subtitle">Administra el inventario utilizado en las reparaciones.</p></div><div class="user-chip"><span class="avatar">MG</span><span data-username>Encargado</span></div></header>
+      <div class="stack">
+        <section class="card">
+          <div class="section-heading"><div><h2 id="part-form-title">Registrar repuesto</h2><p>El código debe ser único. Al registrar en una orden se descontarán existencias.</p></div></div>
+          <form id="part-form" novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="nombre">Nombre *</label><input id="nombre" name="nombre" maxlength="150" required></div>
+              <div class="field"><label for="codigo">Código *</label><input id="codigo" name="codigo" maxlength="60" required></div>
+              <div class="field"><label for="precio">Precio unitario *</label><input id="precio" name="precio" type="number" min="0" step="0.01" required></div>
+              <div class="field"><label for="existencias">Existencias *</label><input id="existencias" name="existencias" type="number" min="0" step="1" required></div>
+              <div class="field full"><label for="descripcion">Descripción</label><input id="descripcion" name="descripcion" maxlength="300"></div>
+            </div>
+            <div class="form-actions"><button class="button" type="submit" id="save-part">Guardar repuesto</button><button class="button secondary hidden" type="button" id="cancel-part-edit">Cancelar edición</button></div>
+          </form>
+        </section>
+        <section class="card">
+          <div class="section-heading"><div><h2>Inventario disponible</h2><p>Actualiza precios o existencias con la opción editar.</p></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Código</th><th>Precio</th><th>Existencias</th><th>Descripción</th><th>Acciones</th></tr></thead><tbody id="part-list"></tbody></table></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/js/api.js"></script><script src="/js/common.js"></script><script src="/js/repuestos.js"></script>
+</body>
+</html>

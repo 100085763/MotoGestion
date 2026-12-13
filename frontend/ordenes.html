@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Órdenes de servicio | MotoGestión</title><link rel="stylesheet" href="/css/styles.css"></head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/dashboard.html"><span class="brand-mark">M</span><span><strong>MotoGestión</strong><small>CONTROL DE TALLER</small></span></a><p class="nav-caption">Menú principal</p>
+      <nav class="nav-links" aria-label="Navegación principal"><a href="/dashboard.html"><span class="nav-icon">⌂</span><span>Resumen</span></a><a href="/clientes.html"><span class="nav-icon">♙</span><span>Clientes</span></a><a href="/motocicletas.html"><span class="nav-icon">♧</span><span>Motocicletas</span></a><a class="active" href="/ordenes.html"><span class="nav-icon">⚙</span><span>Órdenes</span></a><a href="/historial.html"><span class="nav-icon">◷</span><span>Historial</span></a><a href="/repuestos.html"><span class="nav-icon">▦</span><span>Repuestos</span></a></nav>
+      <div class="sidebar-footer"><button class="logout-button" type="button" data-logout><span class="nav-icon">↪</span>Cerrar sesión</button></div>
+    </aside>
+    <main class="main-content">
+      <header class="topline"><div><p class="eyebrow">Taller</p><h1>Órdenes de servicio</h1><p class="subtitle">Registra reparaciones y da seguimiento a cada trabajo.</p></div><div class="user-chip"><span class="avatar">MG</span><span data-username>Encargado</span></div></header>
+      <div class="stack">
+        <section class="card">
+          <div class="section-heading"><div><h2>Nueva orden</h2><p>Al crear una orden, su estado inicial será Pendiente.</p></div></div>
+          <form id="order-form" novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="motocicleta_id">Motocicleta *</label><select id="motocicleta_id" name="motocicleta_id" required><option value="">Selecciona una motocicleta</option></select></div>
+              <div class="field"><label for="fecha_entrada">Fecha de entrada *</label><input id="fecha_entrada" name="fecha_entrada" type="date" required></div>
+              <div class="field full"><label for="descripcion_problema">Descripción del problema *</label><textarea id="descripcion_problema" name="descripcion_problema" maxlength="3000" required placeholder="Describe el problema reportado por el cliente"></textarea></div>
+            </div>
+            <div class="form-actions"><button class="button" type="submit" id="save-order">Crear orden de servicio</button></div>
+          </form>
+        </section>
+        <section class="card">
+          <div class="section-heading"><div><h2>Órdenes registradas</h2><p>Actualiza el estado, registra trabajos y repuestos utilizados.</p></div><select class="search-input" style="max-width:260px" id="filter-status" aria-label="Filtrar órdenes"><option value="">Todos los estados</option><option>Pendiente</option><option>En diagnóstico</option><option>En reparación</option><option>Esperando repuesto</option><option>Finalizada</option><option>Entregada</option></select></div>
+          <div id="order-list" class="stack"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/js/api.js"></script><script src="/js/common.js"></script><script src="/js/ordenes.js"></script>
+</body>
+</html>

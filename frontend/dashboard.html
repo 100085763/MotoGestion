@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel principal | MotoGestión</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/dashboard.html"><span class="brand-mark">M</span><span><strong>MotoGestión</strong><small>CONTROL DE TALLER</small></span></a>
+      <p class="nav-caption">Menú principal</p>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a class="active" href="/dashboard.html"><span class="nav-icon">⌂</span><span>Resumen</span></a>
+        <a href="/clientes.html"><span class="nav-icon">♙</span><span>Clientes</span></a>
+        <a href="/motocicletas.html"><span class="nav-icon">♧</span><span>Motocicletas</span></a>
+        <a href="/ordenes.html"><span class="nav-icon">⚙</span><span>Órdenes</span></a>
+        <a href="/historial.html"><span class="nav-icon">◷</span><span>Historial</span></a>
+        <a href="/repuestos.html"><span class="nav-icon">▦</span><span>Repuestos</span></a>
+      </nav>
+      <div class="sidebar-footer"><button class="logout-button" type="button" data-logout><span class="nav-icon">↪</span>Cerrar sesión</button></div>
+    </aside>
+    <main class="main-content">
+      <header class="topline">
+        <div><p class="eyebrow">Vista general</p><h1>Panel principal</h1><p class="subtitle">Esto es lo que está pasando hoy en tu taller.</p></div>
+        <div class="user-chip"><span class="avatar">MG</span><span data-username>Encargado</span></div>
+      </header>
+      <section class="dashboard-grid" aria-label="Resumen del taller">
+        <article class="metric"><div class="metric-label">Clientes registrados</div><div class="metric-value" id="client-count">—</div><div class="metric-note">Base de clientes del taller</div></article>
+        <article class="metric"><div class="metric-label">Motocicletas</div><div class="metric-value" id="moto-count">—</div><div class="metric-note">Unidades asociadas a clientes</div></article>
+        <article class="metric"><div class="metric-label">Órdenes activas</div><div class="metric-value" id="active-count">—</div><div class="metric-note">Reparaciones en proceso</div></article>
+        <article class="metric"><div class="metric-label">Esperando repuesto</div><div class="metric-value" id="parts-count">—</div><div class="metric-note">Órdenes que requieren atención</div></article>
+      </section>
+      <section class="card">
+        <div class="section-heading"><div><h2>Órdenes recientes</h2><p>Seguimiento de las últimas reparaciones registradas</p></div><a class="button small" href="/ordenes.html">Ver órdenes</a></div>
+        <div class="table-wrap"><table><thead><tr><th>Orden</th><th>Motocicleta</th><th>Cliente</th><th>Entrada</th><th>Estado</th></tr></thead><tbody id="recent-orders"></tbody></table></div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/api.js"></script><script src="/js/common.js"></script><script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+name: Integracion continua MotoGestion
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  validar-cambio:
+    name: Instalar, probar y generar resultados
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Obtener codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Instalar dependencias reproducibles
+        run: npm ci
+
+      - name: Ejecutar pruebas automatizadas
+        run: npm run test:ci
+
+      - name: Publicar cobertura de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-motogestion
+          path: backend/coverage
+          if-no-files-found: warn

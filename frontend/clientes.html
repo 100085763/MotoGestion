@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Clientes | MotoGestión</title><link rel="stylesheet" href="/css/styles.css"></head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/dashboard.html"><span class="brand-mark">M</span><span><strong>MotoGestión</strong><small>CONTROL DE TALLER</small></span></a>
+      <p class="nav-caption">Menú principal</p>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="/dashboard.html"><span class="nav-icon">⌂</span><span>Resumen</span></a><a class="active" href="/clientes.html"><span class="nav-icon">♙</span><span>Clientes</span></a><a href="/motocicletas.html"><span class="nav-icon">♧</span><span>Motocicletas</span></a><a href="/ordenes.html"><span class="nav-icon">⚙</span><span>Órdenes</span></a><a href="/historial.html"><span class="nav-icon">◷</span><span>Historial</span></a><a href="/repuestos.html"><span class="nav-icon">▦</span><span>Repuestos</span></a>
+      </nav><div class="sidebar-footer"><button class="logout-button" type="button" data-logout><span class="nav-icon">↪</span>Cerrar sesión</button></div>
+    </aside>
+    <main class="main-content">
+      <header class="topline"><div><p class="eyebrow">Directorio</p><h1>Clientes</h1><p class="subtitle">Registra y mantén actualizados los datos de tus clientes.</p></div><div class="user-chip"><span class="avatar">MG</span><span data-username>Encargado</span></div></header>
+      <div class="stack">
+        <section class="card">
+          <div class="section-heading"><div><h2 id="form-title">Registrar cliente</h2><p>Los campos marcados son obligatorios.</p></div></div>
+          <form id="client-form" novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="nombre">Nombre completo *</label><input id="nombre" name="nombre" maxlength="150" required></div>
+              <div class="field"><label for="cedula">Cédula / identificación *</label><input id="cedula" name="cedula" maxlength="30" required></div>
+              <div class="field"><label for="telefono">Teléfono *</label><input id="telefono" name="telefono" type="tel" pattern="[+()0-9 .-]{7,20}" title="Usa de 7 a 20 caracteres: números, espacios, +, paréntesis, punto o guion" maxlength="20" required></div>
+              <div class="field"><label for="correo">Correo electrónico *</label><input id="correo" name="correo" type="email" maxlength="150" required></div>
+              <div class="field full"><label for="direccion">Dirección</label><input id="direccion" name="direccion" maxlength="250"></div>
+            </div>
+            <div class="form-actions"><button class="button" type="submit" id="save-client">Guardar cliente</button><button class="button secondary hidden" type="button" id="cancel-edit">Cancelar edición</button></div>
+          </form>
+        </section>
+        <section class="card">
+          <div class="section-heading"><div><h2>Lista de clientes</h2><p>Busca por nombre o número de identificación.</p></div><div class="search-row"><input class="search-input" id="client-search" type="search" placeholder="Nombre o cédula" aria-label="Buscar clientes"><button class="button small" id="search-button" type="button">Buscar</button></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Cédula</th><th>Teléfono</th><th>Correo</th><th>Dirección</th><th>Acciones</th></tr></thead><tbody id="client-list"></tbody></table></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/js/api.js"></script><script src="/js/common.js"></script><script src="/js/clientes.js"></script>
+</body>
+</html>

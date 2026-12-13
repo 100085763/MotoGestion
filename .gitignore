@@ -1,0 +1,6 @@
+backend/node_modules/
+backend/.env
+backend/coverage/
+.claude/
+CLAUDE.md
+npm-debug.log*
