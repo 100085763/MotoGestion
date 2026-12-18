@@ -83,6 +83,8 @@ El proyecto utiliza **GitHub Actions** porque se integra directamente con el rep
 
 El workflow se encuentra en [.github/workflows/ci.yml](.github/workflows/ci.yml). Se activa al publicar cambios en `main` o `master`, al crear una solicitud de cambios y mediante ejecución manual.
 
+La estrategia de ramas, revisión de cambios y etiquetado de versiones se describe en [docs/gestion-configuracion.md](docs/gestion-configuracion.md).
+
 ### Cambio utilizado para la validación
 
 Se incorporó la utilidad `enteroNoNegativo` en `backend/src/utils/validaciones.js` y se reutilizó en el registro y actualización de repuestos. La modificación rechaza existencias negativas o decimales y conserva los enteros válidos.
